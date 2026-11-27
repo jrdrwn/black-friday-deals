@@ -35,6 +35,16 @@ function handIn() {
     app_max_bytes: 16777216,
   });
   writeFileSync(join(outDir, "dossier.json"), dossier);
+  // A one-line summary on stdout for the run log; it changes no output file.
+  console.log(
+    "handed in: app/ + " +
+      (existsSync(shotsDir) ? "screenshots/" : "no screenshots") +
+      " -> " +
+      outDir +
+      " (dossier " +
+      dossier.length +
+      " bytes)",
+  );
 }
 
 handIn();
